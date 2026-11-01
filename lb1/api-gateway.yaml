@@ -1,0 +1,21 @@
+openapi: 3.0.0
+info:
+  title: Vineyard Weather API
+  version: 1.0.0
+paths:
+  /weather:
+    get:
+      summary: Получить погоду для виноградарских регионов
+      parameters:
+        - name: region
+          in: query
+          required: false
+          schema:
+            type: string
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: <ID_ФУНКЦИИ_WEATHER_COLLECTOR>
+        tag: "$latest"
+      responses:
+        '200':
+          description: Данные о погоде получены

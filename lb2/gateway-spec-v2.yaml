@@ -1,0 +1,50 @@
+openapi: 3.0.0
+info:
+  title: Vineyard API
+  version: 2.0.0
+paths:
+  /weather:
+    get:
+      summary: Сбор погоды и сохранение
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: <ID_ФУНКЦИИ_WEATHER_COLLECTOR>
+        tag: "$latest"
+  /advice:
+    get:
+      summary: Рекомендация YandexGPT
+      parameters:
+        - name: region
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: variety
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: temp
+          in: query
+          required: false
+          schema:
+            type: number
+        - name: precip
+          in: query
+          required: false
+          schema:
+            type: number
+        - name: wind
+          in: query
+          required: false
+          schema:
+            type: number
+        - name: soil_temp
+          in: query
+          required: false
+          schema:
+            type: number
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: <ID_ФУНКЦИИ_GRAPE_ADVISOR>
+        tag: "$latest"
